@@ -1,0 +1,35 @@
+//
+//  APIService.swift
+//  KendoughsWaffles
+//
+//  Created by Kendall Dillon on 5/26/26.
+//
+
+import Foundation
+
+// Handles all network calls to the Ken-dough's Waffles Spring Boot API
+class APIService {
+    
+    // Base URL for the Spring Boot backend
+    static let baseURL = "http://localhost:8080"
+    
+    // Generic fetch method — reusable for any GET endpoint
+    static func fetch<T: Decodable>(_ endpoint: String, completion: @escaping (Result<T, Error>) -> Void) {
+        guard let url = URL(string: baseURL + endpoint) else { return }
+        
+        URLSession.shared.dataTask(with: url) { data, response, error in
+            if let error = error {
+                completion(.failure(error))
+                return
+            }
+            guard let data = data else { return }
+            
+            do {
+                let decoded = try JSONDecoder().decode(T.self, from: data)
+                completion(.success(decoded))
+            } catch {
+                completion(.failure(error))
+            }
+        }.resume()
+    }
+}
