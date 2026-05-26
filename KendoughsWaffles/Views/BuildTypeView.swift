@@ -56,7 +56,7 @@ struct BuildTypeView: View {
                 }
                 
                 // Continue button — disabled until something selected
-                //NavigationLink(destination: BuildSizeView(order: order, waffleType: selected)) {
+                NavigationLink(destination: BuildSizeView(order: order, waffleType: selected)) {
                     Text("Continue")
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundColor(.white)
@@ -64,7 +64,7 @@ struct BuildTypeView: View {
                         .padding()
                         .background(selected == nil ? Color.gray : Color(red: 0.15, green: 0.1, blue: 0.08))
                         .cornerRadius(14)
-                //}
+                }
                 .disabled(selected == nil)
                 .padding(.horizontal)
             }
@@ -75,8 +75,12 @@ struct BuildTypeView: View {
         .onAppear {
             APIService.fetchWaffleTypes { result in
                 DispatchQueue.main.async {
-                    if case .success(let types) = result {
+                    switch result {
+                    case .success(let types):
+                        print("✅ Got \(types.count) waffle types")
                         waffleTypes = types
+                    case .failure(let error):
+                        print("❌ Error: \(error)")
                     }
                 }
             }

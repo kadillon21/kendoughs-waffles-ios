@@ -16,23 +16,23 @@ class APIService {
     // MARK: GET Endpoints
     
     static func fetchDrinks(completion: @escaping (Result<[Drink], Error>) -> Void) {
-        fetch("/api/drinks", completion: completion)
+        fetch("/api/menu/drinks", completion: completion)
     }
-    
+
     static func fetchSides(completion: @escaping (Result<[Side], Error>) -> Void) {
-        fetch("/api/sides", completion: completion)
+        fetch("/api/menu/sides", completion: completion)
     }
-    
+
     static func fetchToppings(completion: @escaping (Result<[Topping], Error>) -> Void) {
-        fetch("/api/toppings", completion: completion)
+        fetch("/api/menu/toppings", completion: completion)
     }
-    
+
     static func fetchWaffleTypes(completion: @escaping (Result<[WaffleType], Error>) -> Void) {
-        fetch("/api/waffletype", completion: completion)
+        fetch("/api/menu/waffle-types", completion: completion)
     }
-    
+
     static func fetchWaffleSizes(completion: @escaping (Result<[WaffleSize], Error>) -> Void) {
-        fetch("/api/wafflesizes", completion: completion)
+        fetch("/api/menu/waffle-sizes", completion: completion)
     }
     
     // MARK: - Generic GET helper
