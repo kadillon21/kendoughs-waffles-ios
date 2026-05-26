@@ -73,7 +73,7 @@ struct HomeView: View {
                 
                 // MARK: - New Order Button
 //                NavigationLink(destination: OrderView(order: order)) {
-                Button(action: {}){
+                NavigationLink(destination: OrderView(order: order)) {
                     HStack {
                         RoundedRectangle(cornerRadius: 10)
                             .fill(Color.brown.opacity(0.3))
