@@ -8,11 +8,13 @@
 import SwiftUI
 
 struct AddWaffleView: View {
+    @ObservedObject var order: Order
     
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                
+                NavigationLink(destination: BuildTypeView(order: order)) {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("FROM SCRATCH")
@@ -33,6 +35,7 @@ struct AddWaffleView: View {
                     .cornerRadius(16)
                     .shadow(color: .black.opacity(0.05), radius: 4)
                     .padding(.horizontal)
+                }
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("CURATED")
@@ -76,9 +79,9 @@ struct AddWaffleView: View {
                 }
                 .padding(.top)
             }
-            .navigationTitle("Add a Waffle")
-            .navigationBarTitleDisplayMode(.inline)
-        }
+    .navigationTitle("Add a Waffle")
+    .navigationBarTitleDisplayMode(.inline)
     }
+
 }
 

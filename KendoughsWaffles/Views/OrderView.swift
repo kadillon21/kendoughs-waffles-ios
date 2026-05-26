@@ -36,7 +36,7 @@ struct OrderView: View {
                 
                 Text("ADD TO ORDER")
                 HStack(spacing: 12) {
-                    NavigationLink(destination: AddWaffleView()) {
+                    NavigationLink(destination: AddWaffleView(order: order)) {
                         OrderButtonView(icon: "🧇", label: "Waffle")
                     }
                     
