@@ -47,9 +47,9 @@ struct SplashView: View {
             .onTapGesture {
                 navigateToHome = true
             }
-//            .navigationDestination(isPresented: $navigateToHome) {
-//                HomeView()
-//            }
+            .navigationDestination(isPresented: $navigateToHome) {
+                HomeView()
+            }
         }
     }
 }
