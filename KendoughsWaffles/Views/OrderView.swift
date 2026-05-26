@@ -36,9 +36,18 @@ struct OrderView: View {
                 
                 Text("ADD TO ORDER")
                 HStack(spacing: 12) {
-                    OrderButtonView(icon: "🧇", label: "Waffle")
-                    OrderButtonView(icon: "🥤", label: "Drink")
-                    OrderButtonView(icon: "🥓", label: "Side")
+                    NavigationLink(destination: AddWaffleView()) {
+                        OrderButtonView(icon: "🧇", label: "Waffle")
+                    }
+                    
+//                    NavigationLink(destination: AddDrinkView()) {
+//                        OrderButtonView(icon: "", label: "Drink")
+//                    }
+//                    
+//                    NavigationLink(destination: AddSideView()) {
+//                        OrderButtonView(icon: "🧇", label: "Side")
+//                    }
+                
                 }
                 Text("YOUR ITEMS")
                 ForEach(order.items){ item in
@@ -82,5 +91,5 @@ struct OrderView: View {
             .background(Color(.systemBackground))
             .cornerRadius(12)
         }
-    
+        
 }
