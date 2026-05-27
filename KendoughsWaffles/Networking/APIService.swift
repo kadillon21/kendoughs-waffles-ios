@@ -54,5 +54,35 @@ class APIService {
             }
         }.resume()
     }
+    
+    static func submitOrder(_ order: Order, completion: @escaping (Result<Int, Error>) -> Void) {
+        guard let url = URL(string: baseURL + "/api/order/submit") else { return }
+        
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        
+        // Build the JSON body to match what Java expects
+        let body: [String: Any] = [
+            "total": order.total,
+            "items": order.items.map { [
+                "name": $0.name,
+                "price": $0.price,
+                "description": $0.description
+            ]}
+        ]
+        
+        request.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            if let error = error {
+                completion(.failure(error))
+                return
+            }
+            guard let data = data,
+                  let orderNumber = Int(String(data: data, encoding: .utf8) ?? "") else { return }
+            completion(.success(orderNumber))
+        }.resume()
+    }
 }
 

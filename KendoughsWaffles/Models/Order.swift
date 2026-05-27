@@ -1,14 +1,6 @@
-//
-//  Order.swift
-//  KendoughsWaffles
-//
-//  Created by Kendall Dillon on 5/26/26.
-//
-
 import Foundation
 import Combine
 
-// Tracks everything that is inside current customers order
 class Order: ObservableObject {
     @Published var items: [OrderItem] = []
     
@@ -19,7 +11,6 @@ class Order: ObservableObject {
     var itemCount: Int {
         items.count
     }
-    
 }
 
 struct OrderItem: Identifiable {
